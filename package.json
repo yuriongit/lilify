@@ -22,11 +22,12 @@
     "test": "bun --filter='./packages/*' run test",
     "type-check": "bun --filter='./packages/*' run type-check",
     "dev": "bun --watch --filter='./packages/*' run dev",
-    "dev:api": "bun --filter @app/api run dev",
-    "dev:frontend": "bun --filter @app/frontend run dev",
+    "dev:api": "bun --filter='./packages/api' run dev",
+    "dev:frontend": "bun --filter='./packages/frontend' run dev",
     "build": "bun --filter='./packages/*' run build",
     "build:api": "bun --filter='./packages/api' run build",
     "build:frontend": "bun --filter='./packages/frontend' run build",
+    "start:api": "bun --filter='./packages/api' run start",
     "clean": "rm -rf node_modules packages/*/node_modules",
     "clean:lock": "rm -rf node_modules packages/*/node_modules bun.lock"
   }
