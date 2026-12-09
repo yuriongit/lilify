@@ -1,5 +1,4 @@
 import { UrlsModel } from "@libs/clients/storage/mongodb.client"
-import { redisClient } from "@libs/clients/storage/redis.client"
 import { HttpError } from "@middleware/errors/http.error"
 import { constructShortenedUrl, generateAlias } from "@/utils"
 import { UrlCache } from "./url.cache"
@@ -118,7 +117,7 @@ export const UrlService = {
    */
   async resolveUrl(alias: string): Promise<Result<string>> {
     try {
-      const cacheQuery = await redisClient.get(alias)
+      const cacheQuery = await UrlCache.get(alias)
       if (cacheQuery !== null) {
         return [cacheQuery, null]
       }
