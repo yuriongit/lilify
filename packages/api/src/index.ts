@@ -8,7 +8,6 @@ import { UrlController } from "@features/urls/url.controller"
 import { errorMiddleware } from "@middleware/errors/global.error"
 import { validateBody } from "@middleware/validators/req-body.validator"
 import { validateQuery } from "@middleware/validators/req-query.validator"
-import { env } from "bun"
 import express from "express"
 
 const app = express()
@@ -18,25 +17,30 @@ app.use(express.json())
 
 app.post(
   "/api/lilify/v1/urls",
+  createLimiter,
   validateBody(createShortenedUrlSchema),
   UrlController.shortenUrl,
-  createLimiter,
 )
 
 app.get(
   "/api/lilify/v1/urls",
+  redirectLimiter,
   validateQuery(resolveShortenedUrl),
   UrlController.getOriginalUrl,
-  redirectLimiter,
 )
 
-app.listen(Number(env.PORT), () => {
-  if (env.NODE_ENV === "DEVELOPMENT") {
-    return console.log(
-      `Development: Server up and running :)\nhttp://localhost:${env.PORT}`,
-    )
-  }
-
-  return console.log("Production: Server up and running :)")
-})
 app.use(errorMiddleware)
+
+// Vercel runs the app as a serverless function, so only listen locally
+if (!process.env.VERCEL) {
+  app.listen(Number(process.env.PORT), () => {
+    if (process.env.NODE_ENV === "DEVELOPMENT") {
+      return console.log(
+        `Development: Server up and running :)\nhttp://localhost:${process.env.PORT}`,
+      )
+    }
+    return console.log("Production: Server up and running :)")
+  })
+}
+
+export default app
