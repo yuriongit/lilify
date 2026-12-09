@@ -1,7 +1,6 @@
 import { UrlsModel } from "@libs/clients/storage/mongodb.client"
 import { redisClient } from "@libs/clients/storage/redis.client"
 import { HttpError } from "@middleware/errors/http.error"
-import { env } from "bun"
 import { constructShortenedUrl, generateAlias } from "@/utils"
 import { UrlCache } from "./url.cache"
 import { UrlRepo } from "./url.repo"
@@ -59,7 +58,7 @@ export const UrlService = {
       const cacheUrlAlias = await UrlCache.get(originalUrl)
       if (cacheUrlAlias !== null) {
         const shortenedUrl = constructShortenedUrl(
-          String(env.FRONTEND_URL),
+          String(process.env.FRONTEND_URL),
           cacheUrlAlias,
         )
 
@@ -78,7 +77,7 @@ export const UrlService = {
         UrlCache.set(originalUrl, queryAlias, 900)
 
         const shortenedUrl = constructShortenedUrl(
-          String(env.FRONTEND_URL),
+          String(process.env.FRONTEND_URL),
           queryAlias,
         )
         return [shortenedUrl, null]
@@ -101,7 +100,7 @@ export const UrlService = {
       })
 
       const shortenedUrl = constructShortenedUrl(
-        String(env.FRONTEND_URL),
+        String(process.env.FRONTEND_URL),
         alias,
       )
 
