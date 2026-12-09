@@ -23,7 +23,7 @@
     "zod": "4.4.3"
   },
   "scripts": {
-    "build": "bun build ./src/index.ts --outdir ./dist --target bun --production",
+    "build": "bun build ./src/index.ts --outdir ./dist --target node --production",
     "start": "bun run ./dist/index.js",
     "dev": "bun run --watch src/index.ts",
     "test": "bun test",
